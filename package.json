@@ -1,0 +1,21 @@
+{
+  "name": "gouzhiqishi-ink-scroll",
+  "version": "7.0.0",
+  "description": "《勾指起誓》星海 · 全片 SVG、地月动态封面和 MP4 渲染器",
+  "private": true,
+  "author": "6.3Astra Ultra",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "svg": "node scripts/cover.cjs && node scripts/svg.cjs",
+    "test:svg": "node scripts/test-svg.cjs",
+    "test": "node scripts/build.cjs && node scripts/test-svg.cjs && node scripts/test.cjs",
+    "render": "node scripts/build.cjs && node build/scroll.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

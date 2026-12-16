@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="6.3Astra Ultra">
+<meta name="theme-color" content="#0b161c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>勾指起誓 · 星海 V7 · SVG</title>
+<style>
+@font-face{font-family:kaix;src:local("STKaiti"),local("华文楷体"),local("KaiTi"),local("楷体"),local("Kaiti SC"),local("DFKai-SB"),local("Noto Serif CJK SC")}
+@font-face{font-family:kai;src:local("KaiTi"),local("楷体"),local("STKaiti"),local("Kaiti SC")}
+@font-face{font-family:fang;src:local("STFangsong"),local("华文仿宋"),local("FangSong"),local("仿宋")}
+@font-face{font-family:song;src:local("STSong"),local("华文宋体"),local("Songti SC"),local("SimSun"),local("宋体"),local("Noto Serif CJK SC")}
+@font-face{font-family:zhong;src:local("STZhongsong"),local("华文中宋"),local("Songti SC Bold"),local("SimSun")}
+@font-face{font-family:atlasHand;src:local("STXingkai"),local("华文行楷"),local("STKaiti"),local("KaiTi")}
+@font-face{font-family:georgi;src:local("Georgia Italic"),local("Times New Roman Italic");font-style:italic}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ecd39d;--fog:#aabdbb;--ink:#f7f1de;--paper:#0b161c;--rail:150px;--side:clamp(14px,3.2vw,64px)}
+body{margin:0;background:radial-gradient(ellipse at 23% -50%,#244345,transparent 68%),radial-gradient(ellipse at 62% 122%,#1a2c32,transparent 67%),var(--paper);color:var(--ink);font:14px/1.35 "Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,select{border:0;background:none;color:inherit;font:inherit;outline-offset:4px;min-height:36px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;cursor:pointer;border-radius:3px;transition:color .18s,background .18s}
+button:not(:disabled):hover,button:focus-visible,.choice:hover{color:var(--gold);background:#adab8a16}
+button:disabled{opacity:.42;cursor:wait}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:1px solid var(--gold)}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+main{height:100vh;height:100dvh;display:grid;place-items:center;padding:0 var(--side);position:relative}
+#book{width:min(100%,calc((100vh - var(--rail))*16/9));width:min(100%,calc((100dvh - var(--rail))*16/9));max-width:1920px;position:relative}
+header,footer,.cluster,.mark{display:flex;align-items:center;gap:10px;min-width:0}
+header{height:62px;justify-content:space-between}
+.mark{gap:12px;flex:none}
+.seal{width:26px;height:27px;border:1px solid #cf7664;color:#e67c6d;border-radius:4px;display:grid;place-items:center;transform:rotate(-3deg)}
+.seal svg{width:23px;height:23px}
+h1{font:normal 25px/1 kaix,serif;letter-spacing:.13em;margin:0}
+.kicker{border-left:1px solid #d9c29848;padding-left:16px;letter-spacing:.3em;color:var(--gold);font:15px/1 song,serif}
+.source{color:var(--fog);min-width:0;max-width:48%;gap:4px}
+.source #bind{min-width:0;max-width:100%;font-size:13px}
+#fileName{overflow:hidden;text-overflow:ellipsis}
+.source svg{width:18px;height:18px}
+#stage{width:100%;aspect-ratio:16/9;position:relative;background:#101c23;box-shadow:0 15px 44px #0002;cursor:pointer;touch-action:manipulation}
+#stage svg{stroke:none;fill:black;display:block;width:100%;height:100%;object-fit:contain}
+#waiting{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font:22px kaix,serif;letter-spacing:.36em}
+#deck{height:72px}
+#rail{height:26px;position:relative;display:flex;align-items:center}
+#bar,#fill{height:3px;border-radius:2px;width:100%;background:#476164}
+#fill{position:relative;background:linear-gradient(90deg,#c95141,#e7b777);width:0}
+#fill:after{content:"";position:absolute;right:0;top:50%;width:10px;height:10px;border-radius:50%;background:#f8dfa4;transform:translate(50%,-50%);box-shadow:0 0 8px #ffbd6852}
+#ticks{position:absolute;inset:0}
+#ticks i{display:block;position:absolute;top:calc(50% - 3.5px);width:1px;height:7px;background:#f8f3df94}
+#seek{appearance:none;opacity:.001;position:absolute;margin:0;width:100%;height:26px;inset:0;cursor:pointer;touch-action:none}
+#read{position:absolute;bottom:26px;transform:translateX(-50%);pointer-events:none;white-space:nowrap}
+footer{justify-content:space-between}
+footer .cluster{gap:9px}
+#play{width:38px;height:38px;min-height:38px;color:#1b2e30;background:var(--gold);border-radius:100%}
+#play svg{width:22px;height:22px;stroke-width:1.1;fill:currentColor}
+#play:hover{background:#ffebbf}
+#clock{font:13px ui-monospace,"Cascadia Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fog);margin:0 9px}
+#clock b{font-weight:500;color:var(--ink)}
+#chapter{position:relative;color:var(--gold);padding:0 7px;min-height:36px;gap:7px;border-radius:3px;font-family:kaix,serif;font-size:17px}
+#chapter svg{width:12px;height:12px}
+#chapter select{opacity:.001;position:absolute;height:100%;width:100%;inset:0;font-family:"Microsoft YaHei",sans-serif;letter-spacing:.08em}
+#chapter option{background:#17282d;color:#fff2d8}
+#chapter:focus-within{outline:1px solid var(--gold)}
+#lyric{color:var(--fog)}
+#lyric[aria-pressed=true]{color:var(--gold)}
+#toast,#read,#dropNote{color:#f3e7c8;background:#14262df2;padding:8px 14px;border:1px solid #f4e3c333;border-radius:4px;font-size:13px}
+#toast{position:fixed;bottom:100px;left:50%;max-width:85%;transform:translateX(-50%);z-index:5;pointer-events:none;text-align:center}
+#drop{position:fixed;inset:12px;display:grid;place-items:center;background:#0c1b20b8;pointer-events:none;z-index:8;outline:1px dashed #e6cc95a1}
+#dropNote{font:20px kaix,serif;letter-spacing:.1em;padding:18px 24px}
+#restore{position:fixed;bottom:20px;right:20px;background:#0b1925ab;min-width:40px;min-height:40px;z-index:4;display:none;opacity:.9}
+main.focus{background:#050a0e;padding:0}
+main.focus #book{width:min(100%,177.77778vh);width:min(100%,177.77778dvh);max-width:none}
+main.focus header,main.focus #deck{display:none}
+main.focus #restore{display:inline-flex}
+main.still #restore{opacity:0;pointer-events:none}
+main.still #restore:focus{opacity:1;pointer-events:auto}
+main.still #stage{cursor:none}
+@media(max-width:760px){:root{--rail:133px}header{height:51px}.kicker{display:none}footer .cluster{gap:4px}#clock{font-size:12px;margin:0 3px}button{gap:4px;padding:0 5px}#chapter{padding:0 3px;font-size:15px}h1{font-size:22px}.mark{gap:8px}#lyric span{display:none}}
+@media(max-width:600px){.steps,#clock span{display:none}footer .cluster{gap:1px}#chapter{margin-left:4px}#play{min-height:34px;height:34px;width:34px}#fileName{max-width:96px}h1{font-size:20px}.seal{width:24px;height:24px}.seal svg{width:20px;height:20px}#restore{bottom:12px;right:12px}}
+@media(max-width:359px){#chapter svg,#clock{display:none}#chapter{font-size:14px}.source{gap:0}}
+@media(max-height:535px) and (orientation:landscape){:root{--rail:82px;--side:8px}header{display:none}#deck{height:64px}footer{gap:3px}.steps{display:none}#source{display:flex;position:absolute;bottom:0;right:0}.compactAudio{display:inline-flex!important}}
+</style>
+</head>
+<body>
+<main id="view">
+<section id="book" aria-label="勾指起誓动画播放器">
+<header>
+<div class="mark"><div class="seal"><svg viewBox="0 0 24 24"><path d="M2 16C11 20 19 17 17 9S6 6 8 13Q9 15 10 15M22 7C13 4 5 5 6 12S17 19 15 11Q14 9 13 9"/></svg></div><h1>勾指起誓</h1><span class="kicker">星海 · SVG</span></div>
+<div class="cluster source">
+<button id="bind" title="选取原片或本地音频，也可将文件拖入窗口"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="5.6" cy="18" rx="3.4" ry="2.7"/><ellipse cx="17.6" cy="16" rx="3.4" ry="2.7"/></svg><span id="fileName">载入本地音轨</span></button>
+<button id="unbind" hidden title="移除音轨" aria-label="移除音轨"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+</header>
+<div id="stage" aria-label="动画，点击播放或暂停"><div id="waiting">展卷</div></div>
+<div id="deck">
+<div id="rail"><div id="bar"><div id="fill"></div></div><div id="ticks"></div><output id="read" hidden></output><input id="seek" type="range" aria-label="播放进度" min="0" max="4198" step="1" value="0"></div>
+<footer>
+<div class="cluster">
+<button id="play" aria-label="播放" title="播放或暂停  Space" disabled><svg viewBox="0 0 24 24"><path id="symbol" d="M8 4 20 12 8 20Z"/></svg></button>
+<button class="steps" id="prev" aria-label="上一帧" title="上一帧  ,"><svg viewBox="0 0 24 24"><path d="M5 5v14M18 5 8 12l10 7Z"/></svg></button>
+<button class="steps" id="next" aria-label="下一帧" title="下一帧  ."><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7Z"/></svg></button>
+<div id="clock"><b id="now">00:00</b><span> / 02:20</span></div>
+<label class="cluster choice" id="chapter"><span id="section"></span><svg viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg><select id="parts" aria-label="跳转到章节"></select></label>
+</div>
+<div class="cluster">
+<button class="compactAudio" style="display:none" id="choose" title="载入本地音轨" aria-label="载入本地音轨"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="5.6" cy="18" rx="3.4" ry="2.7"/><ellipse cx="17.6" cy="16" rx="3.4" ry="2.7"/></svg></button>
+<button id="mute" hidden title="静音或恢复声音  M" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="sound" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button>
+<button id="lyric" title="切换特效歌词  L" aria-pressed="true" aria-label="特效歌词"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 11h5m3 0h4M6 15h2m3 0h7"/></svg><span>特效歌词</span></button>
+<button id="clean" title="收起控件  H" aria-label="收起控件"><svg viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0M4 3l16 18"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button id="full" title="切换全屏  F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+</footer>
+</div>
+</section>
+<button id="restore" title="显示控件  H" aria-label="显示控件"><svg viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div id="drop" hidden><div id="dropNote">松开以载入本地音轨</div></div>
+<div id="toast" role="status" hidden></div>
+<input id="file" type="file" accept="audio/*,video/*,.mp4,.aac,.mp3,.m4a,.wav,.ogg,.flac" hidden>
+</main>
+<script>
+(()=>{
+'use strict';
+function sceneEngine(){
+/*__SCENES__*/
+}
+
+const $=s=>document.getElementById(s),root=$('view'),seek=$('seek'),pick=$('parts');
+const total=4199/30,last=4198;
+const parts=[[0,'初遇'],[9.4,'勾指'],[12.42,'题名'],[14.76,'并书'],[20.14,'日轮'],[21.8,'信笺'],[23.66,'行舟'],[24.4,'入水'],[25.13,'点灯'],[26.8,'日月'],[29.33,'入雾'],[31.04,'月色'],[34,'赠礼'],[39,'三千世界'],[44.5,'靠近'],[55.7,'金戒'],[60.50,'归燕'],[64.31,'远行'],[66,'望远'],[68.1,'寒梅'],[88.73,'千山'],[95.55,'相连'],[101.07,'回眸'],[106.87,'天地'],[115.55,'平凡'],[120.9,'含羞草'],[123.55,'岁月'],[126.56,'对戒'],[128.6,'星河'],[132.25,'地月'],[136.5,'共舞']];
+const clock=t=>[Math.floor(t/60),Math.floor(t)%60].map(v=>String(v).padStart(2,'0')).join(':');
+const label=t=>clock(t)+' · '+parts[sectionAt(t)][1];
+const sectionAt=t=>{let i=0;while(i+1<parts.length&&t>=parts[i+1][0]-1/60)i++;return i};
+const clip=x=>Math.max(0,Math.min(last,x));
+let api,frame=0,ready=false,playing=false,lyrics=true,poster=true,media=null,url='',useClock=false;
+let offset=0,start=0,ticket=0,raf=0,banner=0,tidy=0,scrubResume=false,loading=false;
+for(let [i,[when,name]] of parts.entries()){
+ pick.add(new Option(clock(when)+'　'+name,i));
+ if(!i)continue;
+ const dot=document.createElement('i');dot.style.left=(when*100/total)+'%';$('ticks').append(dot)
+}
+function flash(msg,ms=2400){
+ clearTimeout(banner);$('toast').textContent=msg;$('toast').hidden=false;
+ banner=setTimeout(()=>$('toast').hidden=true,ms)
+}
+function showFrame(n,force=false){
+ n=clip(Math.round(n));
+ if(n===frame&&!force&&!poster)return;
+ frame=n;
+ $('fill').style.width=(n*100/last)+'%';seek.value=n;
+ let t=n/30,i=sectionAt(t),end=n===last;
+ $('now').textContent=end?'02:20':clock(t);$('clock').title='第 '+(n+1)+' 帧，共 4199 帧';
+ $('section').textContent=parts[i][1];pick.selectedIndex=i;
+ seek.setAttribute('aria-valuetext',label(t));
+ if(api)api.paint(poster?18.72:t,lyrics)
+}
+function state(){
+ $('play').setAttribute('aria-label',playing?'暂停':'播放');
+ $('symbol').setAttribute('d',playing?'M6 5h4v14H6zm8 0h4v14h-4z':'M8 4 20 12 8 20Z');
+ $('play').disabled=!ready||loading
+}
+function pause(){
+ ++ticket;playing=false;useClock=false;
+ cancelAnimationFrame(raf);if(media)media.pause();state()
+}
+function tick(){
+ if(!playing)return;
+ let t=useClock&&media?media.currentTime:offset+(performance.now()-start)/1000;
+ if(t>=total){pause();showFrame(last,true);return}
+ showFrame(Math.floor(t*30+1e-5));raf=requestAnimationFrame(tick)
+}
+function run(){
+ if(!ready||loading||playing)return;
+ const action=++ticket;
+ if(poster||frame>=last){poster=false;showFrame(0,true)}
+ const time=frame/30;
+ playing=true;state();useClock=!!(media&&media.readyState>=1&&time<media.duration-.01);
+ if(useClock){
+    if(Math.abs(media.currentTime-time)>.01)media.currentTime=time;
+    media.play().catch(()=>{
+       if(action!==ticket)return;
+       pause();flash('音轨未能播放，请重新选择音源或移除音轨。')
+    })
+ }
+ start=performance.now();offset=time;tick();reveal()
+}
+function toggle(){if(playing)pause();else run()}
+function go(n,resume=playing){
+ if(!ready)return;
+ pause();poster=false;showFrame(n,true);
+ if(media&&media.readyState>=1)media.currentTime=Math.min(frame/30,media.duration);
+ if(resume)run()
+}
+function step(d){go(poster?0:frame+d,false)}
+function chapter(d){
+ const i=Math.max(0,Math.min(parts.length-1,sectionAt(frame/30)+d));go(parts[i][0]*30)
+}
+function reveal(){
+ clearTimeout(tidy);root.classList.remove('still');
+ if(root.classList.contains('focus'))tidy=setTimeout(()=>root.classList.add('still'),1850)
+}
+function hide(on){root.classList.toggle('focus',on);reveal()}
+async function fullscreen(){
+ try{
+   if(document.fullscreenElement){await document.exitFullscreen();hide(false)}
+   else if(root.requestFullscreen)await root.requestFullscreen();
+   else hide(!root.classList.contains('focus'))
+ }catch{hide(!root.classList.contains('focus'))}
+}
+function detach(){
+ if(media){let old=media;media=null;old.pause();old.removeAttribute('src');old.load()}
+ if(url){URL.revokeObjectURL(url);url=''}
+ loading=false;$('mute').hidden=$('unbind').hidden=true;
+ $('fileName').textContent='载入本地音轨';$('bind').title='选取原片或本地音频，也可将文件拖入窗口';state()
+}
+function bind(file){
+ if(!file)return;
+ if(!/^(audio|video)\//i.test(file.type)&&!/[.](mp[34]|aac|m4a|ogg|wav|flac|webm|mov)$/i.test(file.name)){
+   flash('请选择本地音频或视频文件。');return
+ }
+ let resume=playing;pause();detach();loading=true;state();
+ $('unbind').hidden=false;$('fileName').textContent='读取音轨…';
+ const a=new Audio();media=a;a.preload='auto';url=URL.createObjectURL(file);
+ a.onloadedmetadata=()=>{
+    if(media!==a)return;
+    loading=false;$('fileName').textContent=file.name;$('bind').title=file.name+' · 更换音轨';
+    $('mute').hidden=false;mute(false);state();
+    if(!poster)a.currentTime=Math.min(frame/30,a.duration);
+    if(Math.abs(a.duration-total)>1.5)flash('音轨时长与动画不同，将从时间轴起点对齐。');
+    if(resume)run()
+ };
+ a.onended=()=>{
+   if(media!==a||!playing)return;
+   useClock=false;offset=a.currentTime;start=performance.now()
+ };
+ a.onerror=()=>{
+   if(media!==a)return;
+   let keep=playing||resume&&loading;pause();detach();
+   flash('浏览器无法解码此文件，可改用 MP3 或其他本地音源。',4300);
+   if(keep)run()
+ };
+ a.src=url;a.load()
+}
+function mute(v){
+ if(!media)return;media.muted=v;
+ $('sound').setAttribute('d',v?'M16 9l6 6M22 9l-6 6':'M16 9q3 3 0 6M19 6q6 6 0 12');
+ $('mute').setAttribute('aria-label',v?'恢复声音':'静音')
+}
+$('play').onclick=toggle;
+$('stage').onclick=()=>{if(root.classList.contains('still')){reveal();return}toggle()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('lyric').onclick=()=>{lyrics=!lyrics;$('lyric').setAttribute('aria-pressed',String(lyrics));showFrame(frame,true)};
+$('full').onclick=fullscreen;$('restore').onclick=()=>hide(false);$('clean').onclick=()=>hide(true);
+document.addEventListener('fullscreenchange',()=>{hide(!!document.fullscreenElement);$('full').setAttribute('aria-label',document.fullscreenElement?'退出全屏':'全屏')});
+root.addEventListener('pointermove',reveal,{passive:true});
+$('choose').onclick=$('bind').onclick=()=>$('file').click();
+$('file').onchange=e=>{bind(e.target.files[0]);e.target.value=''};
+$('unbind').onclick=()=>{let keep=playing;pause();detach();if(keep)run()};
+$('mute').onclick=()=>mute(!media.muted);
+pick.onchange=()=>{go(parts[pick.selectedIndex][0]*30);pick.blur()};
+seek.oninput=()=>go(+seek.value);
+seek.onpointerdown=e=>{scrubResume=playing;pause();seek.setPointerCapture(e.pointerId)};
+function release(){if(scrubResume){scrubResume=false;run()}$('read').hidden=true}
+seek.onlostpointercapture=release;
+seek.onpointermove=e=>{
+ let b=seek.getBoundingClientRect(),q=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));
+ let box=$('read');box.hidden=false;box.textContent=label(q*last/30);
+ box.style.left=Math.min(b.width-70,Math.max(70,q*b.width))+'px'
+};
+seek.onpointerleave=()=>{$('read').hidden=true};
+window.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';$('drop').hidden=false});
+window.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').hidden=true});
+window.addEventListener('drop',e=>{e.preventDefault();$('drop').hidden=true;bind(e.dataTransfer.files[0])});
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||!ready||e.target===pick)return;
+ if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&e.target!==$('play'))return;
+ if(e.target===seek&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ let actions={Space:toggle,KeyK:toggle,KeyF:fullscreen,KeyH:()=>hide(!root.classList.contains('focus')),Escape:()=>hide(false),KeyL:()=>$('lyric').click(),KeyM:()=>media&&mute(!media.muted),ArrowLeft:()=>go(frame-150),ArrowRight:()=>go(frame+150),BracketLeft:()=>chapter(-1),BracketRight:()=>chapter(1),Comma:()=>step(-1),Period:()=>step(1),Home:()=>go(0),End:()=>go(last,false)};
+ if(actions[e.code]){e.preventDefault();actions[e.code]()}
+});
+async function init(){
+ try{
+   api=sceneEngine();api.surface.setAttribute('aria-label','勾指起誓 · 星海 SVG');
+   showFrame(0,true);$('waiting').hidden=true;
+   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   api.warm();
+   showFrame(frame,true);ready=true;state()
+ }catch(err){console.error(err);$('waiting').hidden=false;$('waiting').textContent='请使用较新版本的浏览器打开';flash('画面初始化失败。')}
+}
+init()
+})();
+</script>
+</body>
+</html>
