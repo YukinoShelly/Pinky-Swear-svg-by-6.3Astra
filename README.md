@@ -559,7 +559,7 @@ Repository: https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra
 
 ### 💗 也欢迎把你的作品分享给我
 
-如果你在 Bilibili 发布了基于本项目创作的视频，方便的话，也希望你能在发布时 在简介**@ 一下我**。
+如果你在 Bilibili 发布了基于本项目创作的视频，方便的话，也希望你能在发布时在简介 **@ 一下我**。
 
 | 平台 | 用户名 |
 | --- | --- |
@@ -570,7 +570,7 @@ Repository: https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra
 
 我也很想看看你做的视频！
 
-> 在 Bilibili @ 我或主动分享作品完全出于自愿，不属于许可协议的强制要求。
+> 在 Bilibili 视频简介中 @ 我或主动分享作品完全出于自愿，不属于许可协议的强制要求。
 
 如果这个项目对你有所帮助，或者你喜欢这部作品，也欢迎点亮右上角的 ⭐ Star。
 
