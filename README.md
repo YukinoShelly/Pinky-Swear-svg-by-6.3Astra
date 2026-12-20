@@ -503,29 +503,18 @@ Copyright © 2026 [YukinoShelly](https://github.com/YukinoShelly)
 **中文版本**
 
 ```text
-本作品基于《勾指起誓 · 星海》SVG 动画进行二次创作。
 
 原项目作者：YukinoShelly
-绘制：6.3Astra Ultra
 原项目：https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra
-许可协议：CC BY 4.0
-https://creativecommons.org/licenses/by/4.0/
 
-修改说明：在原作品基础上进行了部分修改与再创作。
 ```
 
 **English Version**
 
 ```text
-This work is based on the SVG animation "Pinky Swear · A Sea of Stars".
-
 Original Project Author: YukinoShelly
-Artwork: 6.3Astra Ultra
 Repository: https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra
-License: CC BY 4.0
-https://creativecommons.org/licenses/by/4.0/
 
-Modifications: Adapted and modified from the original work.
 ```
 
 以上为署名参考格式，请根据实际使用和修改情况调整。
@@ -570,7 +559,7 @@ Modifications: Adapted and modified from the original work.
 
 ### 💗 也欢迎把你的作品分享给我
 
-如果你在 Bilibili 发布了基于本项目创作的视频，方便的话，也希望你能在发布时 **@ 一下我**。
+如果你在 Bilibili 发布了基于本项目创作的视频，方便的话，也希望你能在发布时 在简介**@ 一下我**。
 
 | 平台 | 用户名 |
 | --- | --- |
